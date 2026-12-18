@@ -1,0 +1,54 @@
+name: truly_suite_breathwork
+description: "Truly Suite Breathwork: counts your breaths and the seconds of each inhale, hold, exhale and pause."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Everything Breathwork is (the user asked, 2026-12-02): the presets, the
+  # session's counting and its diagram, sharing and importing presets.
+  truly_breathwork:
+    path: ../packages/truly_breathwork
+  truly_ui:
+    path: ../packages/truly_ui
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  # The launcher icons (branding/truly-suite-icons/make_icons.js draws them).
+  flutter_launcher_icons: ^0.14.4
+  # The store screens' view and folders, phone or tablet (tool/).
+  truly_store_screens:
+    path: ../packages/truly_store_screens
+
+# The Truly Suite icon: drawn by branding/truly-suite-icons/make_icons.js
+# into assets/icon; then run `dart run flutter_launcher_icons`.
+flutter_launcher_icons:
+  image_path: "assets/icon/app_icon.png"
+  android: true
+  # The iPhone's (2026-12-14); Apple refuses an icon with transparency.
+  ios: true
+  remove_alpha_ios: true
+  adaptive_icon_background: "assets/icon/app_icon_background.png"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  adaptive_icon_foreground_inset: 0
+  min_sdk_android: 24
+  web:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+    background_color: "#FFFFFF"
+    theme_color: "#F53CEC"
+  windows:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+    icon_size: 256
+
+flutter:
+  uses-material-design: true

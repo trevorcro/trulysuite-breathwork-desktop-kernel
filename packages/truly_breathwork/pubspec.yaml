@@ -1,0 +1,44 @@
+name: truly_breathwork
+description: "Truly Suite Breathwork (2026-12-02): breath presets (the seconds of inhale, hold, exhale and pause, nose or mouth, and how many breaths), the session that counts them in tenths of a second with a diagram of the stages, and presets shared and imported as a JSON file. BreathworkPage is the whole app. No permission, no Android side."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The look: TrulyAppBar, SectionCard, the menu sheet, the house dialogs.
+  truly_ui:
+    path: ../truly_ui
+  # A presets file shared (shareOutside) and saved (saveFileToDevice): the
+  # one way every Truly app does either.
+  truly_media:
+    path: ../truly_media
+  # Picking a presets file to import.
+  file_selector: ^1.1.0
+  # The presets, kept on the device.
+  shared_preferences: ^2.5.6
+  # The screen stays on while a session counts (half an hour with no touch).
+  wakelock_plus: ^1.3.0
+  # Recording a session (the user asked, 2026-12-02: "selfie or screen
+  # capture"). A selfie: the official camera plugin, as truly_selfie and
+  # truly_quiet_camera use it (CAMERA, RECORD_AUDIO). A screen capture:
+  # Screen Capture's own recorder and face bubble (Android only; its
+  # foreground service, SYSTEM_ALERT_WINDOW and POST_NOTIFICATIONS come
+  # with it), filed in truly_camera_roll's roll.
+  camera: ^0.11.0
+  truly_screen_record:
+    path: ../truly_screen_record
+  truly_camera_roll:
+    path: ../truly_camera_roll
+  # The Permissions page in the menu.
+  truly_permissions:
+    path: ../truly_permissions
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+  flutter_test:
+    sdk: flutter
