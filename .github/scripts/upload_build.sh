@@ -55,7 +55,9 @@ send_file() {
   local f="$1" name size sha id received status chunk code len csha tries restarts t0
   name="$(basename "$f")"
   size=$(stat -c %s "$f")
-  sha=$(sha256sum "$f" | cut -d' ' -f1)
+  # From stdin: on a Windows runner a path with "\" (RUNNER_TEMP) makes
+  # sha256sum print "\<hash>" (2026-12-18, the first real run).
+  sha=$(sha256sum < "$f" | cut -d' ' -f1)
   t0=$(date +%s)
   for tries in $(seq 1 $TRIES); do
     code=$(req -H 'Content-Type: application/json' -X POST "$URL/api/builds/uploads" --data \
@@ -75,7 +77,7 @@ send_file() {
     while [ "$received" -lt "$size" ]; do
       len=$(( size - received < chunk ? size - received : chunk ))
       tail -c +$(( received + 1 )) "$f" | head -c "$len" > "$CHUNK"
-      csha=$(sha256sum "$CHUNK" | cut -d' ' -f1)
+      csha=$(sha256sum < "$CHUNK" | cut -d' ' -f1)
       code=$(req -X PUT -H 'Content-Type: application/octet-stream' -H "X-Chunk-Sha256: $csha" \
         --data-binary @"$CHUNK" "$URL/api/builds/uploads/$id?offset=$received")
       case "$code" in
