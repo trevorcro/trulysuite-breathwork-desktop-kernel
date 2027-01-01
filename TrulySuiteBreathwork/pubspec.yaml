@@ -17,6 +17,9 @@ dependencies:
     path: ../packages/truly_breathwork
   truly_ui:
     path: ../packages/truly_ui
+  # Whether a newer version is on trulysuite.com.
+  truly_app_update:
+    path: ../packages/truly_app_update
 
 dev_dependencies:
   flutter_test:
